@@ -1,0 +1,45 @@
+
+#include "gomoku_board.hpp"
+#include <random>
+
+GomokuBoard::GomokuBoard() {
+	std::mt19937_64 gen(42);
+	std::uniform_int_distribution<ZobristKey> dist;
+	for (auto& row : zobrist_table_)
+		for (auto& cell : row)
+			for (auto& val : cell)
+				val = dist(gen);
+	hash_ = 0;
+}
+
+bool GomokuBoard::make_move(int x, int y) {
+	if (board_[x][y] != Player::EMPTY) return false;
+
+	board_[x][y] = current_player_;
+	hash_ ^= zobrist_table_[x][y][static_cast<int>(current_player_)];
+	move_history_.emplace_back(x, y);
+	current_player_ = (current_player_ == Player::BLACK) ? Player::WHITE : Player::BLACK;
+	return true;
+}
+
+bool GomokuBoard::check_win(int x, int y) const {
+	constexpr std::array<std::pair<int, int>, 4> directions = {{{1,0}, {0,1}, {1,1}, {1,-1}}};
+	const Player player = board_[x][y];
+
+	for (const auto& [dx, dy] : directions) {
+		int count = 1;
+		for (int i = 1; i < 5; ++i) {
+			int nx = x + i*dx, ny = y + i*dy;
+			if (nx < 0 || nx >= SIZE || ny < 0 || ny >= SIZE || board_[nx][ny] != player) break;
+			++count;
+		}
+		for (int i = 1; i < 5; ++i) {
+			int nx = x - i*dx, ny = y - i*dy;
+			if (nx < 0 || nx >= SIZE || ny < 0 || ny >= SIZE || board_[nx][ny] != player) break;
+			++count;
+		}
+		if (count >= 5) return true;
+	}
+	return false;
+}
+

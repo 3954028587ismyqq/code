@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desmos台球游戏</title>
+    <script src="https://www.desmos.com/api/v1.11/calculator.js?apiKey=25b7b221a6894e24ab1aef9188ff0817"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #calculator {
+            width: 800px;
+            height: 600px;
+            margin: 20px auto;
+            border: 2px solid #333;
+        }
+        .controls {
+            margin: 10px;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Desmos台球游戏</h1>
+    <div class="controls">
+        <button id="resetBtn">重置游戏</button>
+        <span id="score">得分: 0</span>
+    </div>
+    <div id="calculator"></div>
+    <script src="game.js"></script>
+</body>
+</html>

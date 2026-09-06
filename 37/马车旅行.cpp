@@ -1,0 +1,56 @@
+#include <cstring>
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+
+const double INF = 0x3f3f3f3f;
+double ans = 0;
+int n, m, p, a, b;
+int t[20];
+int dis[50][50];
+double dp[1 << 10][32];
+void solve() {
+	for (int i = 0; i < (1 << (n + 1)); i++) {
+		fill(dp[i], dp[i] + m + 1, INF);
+	}
+	dp[(1 << n) - 1][a] = 0;
+	ans = INF;
+	for (int S = (1 << n) - 1; S >= 0; S--) {
+		for (int u = 1; u <= m; u++) {
+			for (int i = 0; i < n; i++) {
+				if ((S >> i) & 1) {
+					for (int v = 1; v <= m; v++) {
+						if (dis[u][v] >= 0) {
+							int newS = S & ~(1 << i);
+							double newtime = dp[S][u] + dis[u][v] / (double)t[i];
+							dp[newS][v] = min(dp[newS][v], newtime);
+						}
+					}
+				}
+			}
+		}
+		ans = min(ans, dp[S][b]);
+	}
+}
+int main() {
+	while (~scanf("%d%d%d%d%d", &n, &m, &p, &a, &b)) {
+		if (n + m + p + a + b == 0) return 0;
+		for (int i = 0; i < n; i++) {
+			cin >> t[i];
+		}
+		memset(dis, -1, sizeof(dis));
+		for (int i = 0; i < p; i++) {
+			int v, u, w;
+			cin >> v >> u >> w;
+			dis[u][v] =dis[v][u] = w;
+		}
+		solve();
+		if (ans == INF) {
+			printf("Impossible\n");
+		} else {
+			printf("%.3f\n", ans);
+		}
+	}
+	return 0;
+}

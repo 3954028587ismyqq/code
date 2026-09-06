@@ -1,0 +1,319 @@
+[35mGet heap top: {[36m1, [32mshortest[35m}
+[0m	Get egde:   [36m1(452, 198)[0m ==801.64==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 19		0.00 + 801.64 = 801.64
+[0m	Get egde:   [36m1(452, 198)[0m ==618.68==> [36m8(171, -128)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 18		0.00 + 618.68 = 618.68
+[0m	Get egde:   [36m1(452, 198)[0m ==884.94==> [36m10(5, -117)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 110		0.00 + 884.94 = 884.94
+[0m	Get egde:   [36m1(452, 198)[0m ==387.57==> [36m13(-368, -224)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 113		0.00 + 387.57 = 387.57
+[0m[35mGet heap top: {[36m13, [32mshortest[35m}
+[0m	Get egde:   [36m13(-368, -224)[0m ==403.32==> [36m18(1354588321, 201358969)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 1318		387.57 + 403.32 = 790.89
+[0m	Get egde:   [36m13(-368, -224)[0m ==387.57==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[33mupdate next short path: 13 1		387.57 + 387.57 = 775.14
+[0m[35mGet heap top: {[36m18, [32mshortest[35m}
+[0m	Get egde:   [36m18(1354588321, 201358969)[0m ==688.59==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 1815		790.89 + 688.59 = 1479.48
+[0m	Get egde:   [36m18(1354588321, 201358969)[0m ==403.32==> [36m13(-368, -224)[0m     [32mNot visit
+[0m		[33mupdate next short path: 18 13		790.89 + 403.32 = 1194.20
+[0m[35mGet heap top: {[36m8, [32mshortest[35m}
+[0m	Get egde:   [36m8(171, -128)[0m ==618.68==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m8(171, -128)[0m ==658.59==> [36m4(-285, -454)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 84		618.68 + 658.59 = 1277.27
+[0m[35mGet heap top: {[36m9, [32mshortest[35m}
+[0m	Get egde:   [36m9(-64, -443)[0m ==801.64==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m9(-64, -443)[0m ==577.58==> [36m7(-103, -152)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 97		801.64 + 577.58 = 1379.23
+[0m	Get egde:   [36m9(-64, -443)[0m ==434.99==> [36m12(-185, 88)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 912		801.64 + 434.99 = 1236.64
+[0m	Get egde:   [36m9(-64, -443)[0m ==236.61==> [36m17(73, -222)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 917		801.64 + 236.61 = 1038.26
+[0m[35mGet heap top: {[36m10, [32mshortest[35m}
+[0m	Get egde:   [36m10(5, -117)[0m ==884.94==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m10(5, -117)[0m ==221.27==> [36m5(-242, -157)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 105		884.94 + 221.27 = 1106.22
+[0m	Get egde:   [36m10(5, -117)[0m ==333.22==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 1011		884.94 + 333.22 = 1218.17
+[0m[35mGet heap top: {[36m11, [32mshortest[35m}
+[0m	Get egde:   [36m11(-206, -345)[0m ==564.15==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[33mupdate next short path: 11 15		1218.17 + 564.15 = 1782.31
+[0m	Get egde:   [36m11(-206, -345)[0m ==402.97==> [36m17(73, -222)[0m     [32mNot visit
+[0m		[33mupdate next short path: 11 17		1218.17 + 402.97 = 1621.14
+[0m	Get egde:   [36m11(-206, -345)[0m ==310.65==> [36m12(-185, 88)[0m     [32mNot visit
+[0m		[33mupdate next short path: 11 12		1218.17 + 310.65 = 1528.82
+[0m	Get egde:   [36m11(-206, -345)[0m ==333.22==> [36m10(5, -117)[0m     [32mNot visit
+[0m		[33mupdate next short path: 11 10		1218.17 + 333.22 = 1551.39
+[0m	Get egde:   [36m11(-206, -345)[0m ==546.84==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 112		1218.17 + 546.84 = 1765.01
+[0m	Get egde:   [36m11(-206, -345)[0m ==250.22==> [36m6(-381, 42)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 116		1218.17 + 250.22 = 1468.38
+[0m[35mGet heap top: {[36m17, [32mshortest[35m}
+[0m	Get egde:   [36m17(73, -222)[0m ==402.97==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[33mupdate next short path: 17 11		1038.26 + 402.97 = 1441.23
+[0m	Get egde:   [36m17(73, -222)[0m ==644.80==> [36m12(-185, 88)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m17(73, -222)[0m ==236.61==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[33mupdate next short path: 17 9		1038.26 + 236.61 = 1274.87
+[0m[35mGet heap top: {[36m9, [33mnext short[35m}
+[0m	Get egde:   [36m9(-64, -443)[0m ==801.64==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m9(-64, -443)[0m ==577.58==> [36m7(-103, -152)[0m     [32mNot visit
+[0m		[33mupdate next short path: 9 7		1274.87 + 577.58 = 1852.45
+[0m	Get egde:   [36m9(-64, -443)[0m ==434.99==> [36m12(-185, 88)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m9(-64, -443)[0m ==236.61==> [36m17(73, -222)[0m     [32mNot visit
+[0m		[33mupdate next short path: 9 17		1274.87 + 236.61 = 1511.48
+[0m[35mGet heap top: {[36m5, [32mshortest[35m}
+[0m	Get egde:   [36m5(-242, -157)[0m ==221.27==> [36m10(5, -117)[0m     [32mNot visit
+[0m		[33mupdate next short path: 5 10		1106.22 + 221.27 = 1327.49
+[0m	Get egde:   [36m5(-242, -157)[0m ==918.02==> [36m16(407, -145)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 516		1106.22 + 918.02 = 2024.24
+[0m[35mGet heap top: {[36m12, [32mshortest[35m}
+[0m	Get egde:   [36m12(-185, 88)[0m ==310.65==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m12(-185, 88)[0m ==434.99==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m12(-185, 88)[0m ==644.80==> [36m17(73, -222)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m1, [33mnext short[35m}
+[0m	Get egde:   [36m1(452, 198)[0m ==801.64==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m1(452, 198)[0m ==618.68==> [36m8(171, -128)[0m     [32mNot visit
+[0m		[33mupdate next short path: 1 8		775.14 + 618.68 = 1393.82
+[0m	Get egde:   [36m1(452, 198)[0m ==884.94==> [36m10(5, -117)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m1(452, 198)[0m ==387.57==> [36m13(-368, -224)[0m     [32mNot visit
+[0m		[33mupdate next short path: 1 13		775.14 + 387.57 = 1162.71
+[0m[35mGet heap top: {[36m11, [33mnext short[35m}
+[0m	Get egde:   [36m11(-206, -345)[0m ==564.15==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m11(-206, -345)[0m ==402.97==> [36m17(73, -222)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m11(-206, -345)[0m ==310.65==> [36m12(-185, 88)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m11(-206, -345)[0m ==333.22==> [36m10(5, -117)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m11(-206, -345)[0m ==546.84==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[33mupdate next short path: 11 2		1441.23 + 546.84 = 1988.07
+[0m	Get egde:   [36m11(-206, -345)[0m ==250.22==> [36m6(-381, 42)[0m     [32mNot visit
+[0m		[33mupdate next short path: 11 6		1441.23 + 250.22 = 1691.45
+[0m[35mGet heap top: {[36m8, [33mnext short[35m}
+[0m	Get egde:   [36m8(171, -128)[0m ==618.68==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m8(171, -128)[0m ==658.59==> [36m4(-285, -454)[0m     [32mNot visit
+[0m		[33mupdate next short path: 8 4		1393.82 + 658.59 = 2052.40
+[0m[35mGet heap top: {[36m13, [33mnext short[35m}
+[0m	Get egde:   [36m13(-368, -224)[0m ==403.32==> [36m18(1354588321, 201358969)[0m     [32mNot visit
+[0m		[33mupdate next short path: 13 18		1162.71 + 403.32 = 1566.02
+[0m	Get egde:   [36m13(-368, -224)[0m ==387.57==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m6, [32mshortest[35m}
+[0m	Get egde:   [36m6(-381, 42)[0m ==779.53==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m6(-381, 42)[0m ==142.71==> [36m14(-353, 319)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 614		1468.38 + 142.71 = 1611.09
+[0m	Get egde:   [36m6(-381, 42)[0m ==250.22==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m10, [33mnext short[35m}
+[0m	Get egde:   [36m10(5, -117)[0m ==884.94==> [36m1(452, 198)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m10(5, -117)[0m ==221.27==> [36m5(-242, -157)[0m     [32mNot visit
+[0m		[33mupdate next short path: 10 5		1327.49 + 221.27 = 1548.76
+[0m	Get egde:   [36m10(5, -117)[0m ==333.22==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m12, [33mnext short[35m}
+[0m	Get egde:   [36m12(-185, 88)[0m ==310.65==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m12(-185, 88)[0m ==434.99==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m12(-185, 88)[0m ==644.80==> [36m17(73, -222)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m17, [33mnext short[35m}
+[0m	Get egde:   [36m17(73, -222)[0m ==402.97==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m17(73, -222)[0m ==644.80==> [36m12(-185, 88)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m17(73, -222)[0m ==236.61==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m7, [32mshortest[35m}
+[0m	Get egde:   [36m7(-103, -152)[0m ==577.58==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m7(-103, -152)[0m ==847.48==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m17, [33mnext short[35m}
+[0m	Get egde:   [36m17(73, -222)[0m ==402.97==> [36m11(-206, -345)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m17(73, -222)[0m ==644.80==> [36m12(-185, 88)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m17(73, -222)[0m ==236.61==> [36m9(-64, -443)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m6, [33mnext short[35m}
+[0m	Get egde:   [36m6(-381, 42)[0m ==779.53==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m6(-381, 42)[0m ==142.71==> [36m14(-353, 319)[0m     [32mNot visit
+[0m		[33mupdate next short path: 6 14		1691.45 + 142.71 = 1834.15
+[0m	Get egde:   [36m6(-381, 42)[0m ==250.22==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m4, [32mshortest[35m}
+[0m	Get egde:   [36m4(-285, -454)[0m ==658.59==> [36m8(171, -128)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m15, [32mshortest[35m}
+[0m	Get egde:   [36m15(261, 284)[0m ==564.15==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m15(261, 284)[0m ==688.59==> [36m18(1354588321, 201358969)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m15(261, 284)[0m ==615.00==> [36m16(407, -145)[0m     [32mNot visit
+[0m		[33mupdate next short path: 15 16		1479.48 + 615.00 = 2094.47
+[0m	Get egde:   [36m15(261, 284)[0m ==543.21==> [36m14(-353, 319)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m2, [32mshortest[35m}
+[0m	Get egde:   [36m2(-23, -429)[0m ==847.48==> [36m7(-103, -152)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m2(-23, -429)[0m ==786.61==> [36m3(-226, 495)[0m     [32mNot visit
+[0m		[32mupdate shortest path: 23		1765.01 + 786.61 = 2551.61
+[0m	Get egde:   [36m2(-23, -429)[0m ==779.53==> [36m6(-381, 42)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m2(-23, -429)[0m ==922.22==> [36m14(-353, 319)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m2(-23, -429)[0m ==546.84==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m15, [33mnext short[35m}
+[0m	Get egde:   [36m15(261, 284)[0m ==564.15==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m15(261, 284)[0m ==688.59==> [36m18(1354588321, 201358969)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m15(261, 284)[0m ==615.00==> [36m16(407, -145)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m15(261, 284)[0m ==543.21==> [36m14(-353, 319)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m18, [33mnext short[35m}
+[0m	Get egde:   [36m18(1354588321, 201358969)[0m ==688.59==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m18(1354588321, 201358969)[0m ==403.32==> [36m13(-368, -224)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m11, [33mnext short[35m}
+[0m	Get egde:   [36m11(-206, -345)[0m ==564.15==> [36m15(261, 284)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m11(-206, -345)[0m ==402.97==> [36m17(73, -222)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m11(-206, -345)[0m ==310.65==> [36m12(-185, 88)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m11(-206, -345)[0m ==333.22==> [36m10(5, -117)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m11(-206, -345)[0m ==546.84==> [36m2(-23, -429)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m11(-206, -345)[0m ==250.22==> [36m6(-381, 42)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m9, [33mnext short[35m}
+[0m	Get egde:   [36m9(-64, -443)[0m ==801.64==> [36m1(452, 198)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m9(-64, -443)[0m ==577.58==> [36m7(-103, -152)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m9(-64, -443)[0m ==434.99==> [36m12(-185, 88)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m9(-64, -443)[0m ==236.61==> [36m17(73, -222)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m18, [33mnext short[35m}
+[0m	Get egde:   [36m18(1354588321, 201358969)[0m ==688.59==> [36m15(261, 284)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m18(1354588321, 201358969)[0m ==403.32==> [36m13(-368, -224)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m8, [33mnext short[35m}
+[0m	Get egde:   [36m8(171, -128)[0m ==618.68==> [36m1(452, 198)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m8(171, -128)[0m ==658.59==> [36m4(-285, -454)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m10, [33mnext short[35m}
+[0m	Get egde:   [36m10(5, -117)[0m ==884.94==> [36m1(452, 198)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m10(5, -117)[0m ==221.27==> [36m5(-242, -157)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m10(5, -117)[0m ==333.22==> [36m11(-206, -345)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m13, [33mnext short[35m}
+[0m	Get egde:   [36m13(-368, -224)[0m ==403.32==> [36m18(1354588321, 201358969)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m13(-368, -224)[0m ==387.57==> [36m1(452, 198)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m12, [33mnext short[35m}
+[0m	Get egde:   [36m12(-185, 88)[0m ==310.65==> [36m11(-206, -345)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m12(-185, 88)[0m ==434.99==> [36m9(-64, -443)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m12(-185, 88)[0m ==644.80==> [36m17(73, -222)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m17, [33mnext short[35m}
+[0m	Get egde:   [36m17(73, -222)[0m ==402.97==> [36m11(-206, -345)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m17(73, -222)[0m ==644.80==> [36m12(-185, 88)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m17(73, -222)[0m ==236.61==> [36m9(-64, -443)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m14, [32mshortest[35m}
+[0m	Get egde:   [36m14(-353, 319)[0m ==543.21==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m14(-353, 319)[0m ==922.22==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m14(-353, 319)[0m ==142.71==> [36m6(-381, 42)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m7, [33mnext short[35m}
+[0m	Get egde:   [36m7(-103, -152)[0m ==577.58==> [36m9(-64, -443)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m7(-103, -152)[0m ==847.48==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m5, [33mnext short[35m}
+[0m	Get egde:   [36m5(-242, -157)[0m ==221.27==> [36m10(5, -117)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m5(-242, -157)[0m ==918.02==> [36m16(407, -145)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m14, [33mnext short[35m}
+[0m	Get egde:   [36m14(-353, 319)[0m ==543.21==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m14(-353, 319)[0m ==922.22==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m14(-353, 319)[0m ==142.71==> [36m6(-381, 42)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m7, [33mnext short[35m}
+[0m	Get egde:   [36m7(-103, -152)[0m ==577.58==> [36m9(-64, -443)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m7(-103, -152)[0m ==847.48==> [36m2(-23, -429)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m15, [33mnext short[35m}
+[0m	Get egde:   [36m15(261, 284)[0m ==564.15==> [36m11(-206, -345)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m15(261, 284)[0m ==688.59==> [36m18(1354588321, 201358969)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m15(261, 284)[0m ==615.00==> [36m16(407, -145)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m15(261, 284)[0m ==543.21==> [36m14(-353, 319)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m16, [32mshortest[35m}
+[0m	Get egde:   [36m16(407, -145)[0m ==615.00==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m16(407, -145)[0m ==918.02==> [36m5(-242, -157)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m6, [33mnext short[35m}
+[0m	Get egde:   [36m6(-381, 42)[0m ==779.53==> [36m2(-23, -429)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m6(-381, 42)[0m ==142.71==> [36m14(-353, 319)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m6(-381, 42)[0m ==250.22==> [36m11(-206, -345)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m16, [33mnext short[35m}
+[0m	Get egde:   [36m16(407, -145)[0m ==615.00==> [36m15(261, 284)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m16(407, -145)[0m ==918.02==> [36m5(-242, -157)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m2, [33mnext short[35m}
+[0m	Get egde:   [36m2(-23, -429)[0m ==847.48==> [36m7(-103, -152)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m2(-23, -429)[0m ==786.61==> [36m3(-226, 495)[0m     [32mNot visit
+[0m		[33mupdate next short path: 2 3		1988.07 + 786.61 = 2774.68
+[0m	Get egde:   [36m2(-23, -429)[0m ==779.53==> [36m6(-381, 42)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m2(-23, -429)[0m ==922.22==> [36m14(-353, 319)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m	Get egde:   [36m2(-23, -429)[0m ==546.84==> [36m11(-206, -345)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m16, [33mnext short[35m}
+[0m	Get egde:   [36m16(407, -145)[0m ==615.00==> [36m15(261, 284)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m16(407, -145)[0m ==918.02==> [36m5(-242, -157)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m3, [32mshortest[35m}
+[0m	Get egde:   [36m3(-226, 495)[0m ==786.61==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m4, [33mnext short[35m}
+[0m	Get egde:   [36m4(-285, -454)[0m ==658.59==> [36m8(171, -128)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m[35mGet heap top: {[36m14, [33mnext short[35m}
+[0m	Get egde:   [36m14(-353, 319)[0m ==543.21==> [36m15(261, 284)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m14(-353, 319)[0m ==922.22==> [36m2(-23, -429)[0m     [31mIs visited, so pass update
+[0m	Get egde:   [36m14(-353, 319)[0m ==142.71==> [36m6(-381, 42)[0m     [31mIs visited, so pass update
+[0m[35mGet heap top: {[36m3, [33mnext short[35m}
+[0m	Get egde:   [36m3(-226, 495)[0m ==786.61==> [36m2(-23, -429)[0m     [32mNot visit
+[0m		[31mNo update!!!
+[0m0	775.139
+1765.01	1988.07
+2551.61	2774.68
+1277.27	2052.4
+1106.22	1548.76
+1468.38	1691.45
+1379.23	1852.45
+618.678	1393.82
+801.645	1274.87
+884.943	1327.49
+1218.17	1441.23
+1236.64	1528.82
+387.569	1162.71
+1611.09	1834.15
+1479.48	1782.31
+2024.24	2094.47
+1038.26	1511.48
+790.886	1566.02
+1566.02

@@ -1,0 +1,199 @@
+// auto_runtime_preprocess.h
+#ifndef AUTO_RUNTIME_PREPROCESS_H
+#define AUTO_RUNTIME_PREPROCESS_H
+
+// 当定义 AUTO_PREPROCESS_SKIP_CODE 时，以下自动预处理代码将被排除，
+// 确保生成的 main2.cpp 不包含这些内容。
+#ifndef AUTO_PREPROCESS_SKIP_CODE
+
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <cstdlib>
+#include <string>
+#include <vector>
+#include <set>
+#include <algorithm>
+#include <ctime>
+#include <sys/stat.h>   // for stat
+#include <unistd.h>     // for access
+
+// ---------- 辅助函数 ----------
+inline std::string trim(const std::string& str) {
+	size_t first = str.find_first_not_of(" \t\r\n");
+	if (first == std::string::npos) return "";
+	size_t last = str.find_last_not_of(" \t\r\n");
+	return str.substr(first, last - first + 1);
+}
+
+// 检查字符串是否以某前缀开头
+inline bool startsWith(const std::string& str, const std::string& prefix) {
+	return str.size() >= prefix.size() && str.compare(0, prefix.size(), prefix) == 0;
+}
+
+// 获取文件修改时间，失败返回 -1
+inline long getFileMtime(const std::string& filename) {
+	struct stat st;
+	if (stat(filename.c_str(), &st) == 0) {
+		return st.st_mtime;
+	}
+	return -1;
+}
+
+// 检查文件是否存在
+inline bool fileExists(const std::string& path) {
+	struct stat st;
+	return stat(path.c_str(), &st) == 0;
+}
+
+// 提取 #include 指令中的头文件名（返回空字符串表示提取失败）
+inline std::string extractHeaderName(const std::string& line) {
+	// 查找 "include" 关键字
+	size_t hashPos = line.find('#');
+	if (hashPos == std::string::npos) return "";
+	size_t includePos = line.find("include", hashPos + 1);
+	if (includePos == std::string::npos) return "";
+	size_t afterInclude = includePos + 7; // strlen("include")
+	// 跳过空白
+	while (afterInclude < line.size() && (line[afterInclude] == ' ' || line[afterInclude] == '\t'))
+		++afterInclude;
+	if (afterInclude >= line.size()) return "";
+	char openChar = line[afterInclude];
+	if (openChar != '<' && openChar != '"') return "";
+	char closeChar = (openChar == '<') ? '>' : '"';
+	size_t closePos = line.find(closeChar, afterInclude + 1);
+	if (closePos == std::string::npos) return "";
+	return line.substr(afterInclude + 1, closePos - afterInclude - 1);
+}
+
+// 判断头文件名是否在允许列表中
+inline bool isAllowedHeader(const std::string& header) {
+	static const std::set<std::string> allowedHeaders = 
+	{
+		
+	};
+	return allowedHeaders.find(header) != allowedHeaders.end();
+}
+
+// 处理一行内容：若为 #include 且头文件不允许，则添加注释标记
+inline std::string processLine(const std::string& line) {
+	std::string trimmed = trim(line);
+	if (trimmed.empty() || trimmed[0] != '#') return line;  // 非预处理指令
+	// 检查是否为 include 指令（允许 # 后有空格）
+	size_t hashPos = line.find('#');
+	size_t nonSpace = line.find_first_not_of(" \t", hashPos + 1);
+	if (nonSpace == std::string::npos) return line;
+	if (line.compare(nonSpace, 7, "include") != 0) return line;  // 不是 include
+	// 确认是 include 指令
+	std::string header = extractHeaderName(line);
+	if (header.empty() || isAllowedHeader(header)) {
+		return line;  // 允许或无法识别，保留
+	}
+	// 不允许，添加注释标记
+	return "// [AUTO_PREPROCESS_REMOVED] " + line;
+}
+
+// 从源文件生成临时文件（注释掉不允许的头文件）
+inline bool createTempFile(const std::string& srcFile, const std::string& tempFile) {
+	std::ifstream in(srcFile);
+	if (!in.is_open()) {
+		std::cerr << "[AutoPreprocess] Error: cannot open source file " << srcFile << std::endl;
+		return false;
+	}
+	std::ofstream out(tempFile, std::ios::trunc);
+	if (!out.is_open()) {
+		std::cerr << "[AutoPreprocess] Error: cannot create temp file " << tempFile << std::endl;
+		return false;
+	}
+	std::string line;
+	while (std::getline(in, line)) {
+		out << processLine(line) << "\n";
+	}
+	in.close();
+	out.close();
+	return true;
+}
+
+// 删除 main2.cpp 中残留的标记行
+inline void removeMarkedLines(const std::string& file) {
+	std::ifstream in(file);
+	if (!in.is_open()) return;
+	std::string content;
+	std::string line;
+	while (std::getline(in, line)) {
+		if (line.find("[AUTO_PREPROCESS_REMOVED]") == std::string::npos) {
+			content += line + "\n";
+		}
+	}
+	in.close();
+	std::ofstream out(file, std::ios::trunc);
+	out << content;
+	out.close();
+}
+
+// ---------- 自动预处理类 ----------
+class AutoRuntimePreprocessor {
+public:
+	AutoRuntimePreprocessor() {
+		const char* base = __BASE_FILE__;
+		if (!base) return;
+		
+		std::string srcFile(base);
+		// 生成目标文件名：将 .cpp 替换为 2.cpp
+		std::string dstFile = srcFile;
+		size_t pos = dstFile.rfind(".cpp");
+		if (pos != std::string::npos) {
+			dstFile.replace(pos, 4, "2.cpp");
+		} else {
+			dstFile += "2.cpp";
+		}
+		
+		// 检查源文件和目标文件的修改时间
+		long srcTime = getFileMtime(srcFile);
+		long dstTime = getFileMtime(dstFile);
+		
+		// 如果目标不存在或源文件更新，则执行预处理
+		if (dstTime < 0 || srcTime > dstTime) {
+			std::cout << "[AutoPreprocess] Generating " << dstFile
+			<< " from " << srcFile << " ..." << std::endl;
+			
+			// 1. 创建临时文件
+			std::string tempFile = srcFile;
+			size_t dotPos = tempFile.find_last_of('.');
+			if (dotPos != std::string::npos) {
+				tempFile.insert(dotPos, "_temp");
+			} else {
+				tempFile += "_temp.cpp";
+			}
+			
+			if (!createTempFile(srcFile, tempFile)) {
+				return;
+			}
+			
+			// 2. 对临时文件执行预处理（仅展开允许的头文件，不展开宏）
+			std::string cmd = "g++ -E -P -fdirectives-only -DAUTO_PREPROCESS_SKIP_CODE \""
+			+ tempFile + "\" -o \"" + dstFile + "\"";
+			int ret = std::system(cmd.c_str());
+			
+			// 3. 删除临时文件
+//			std::remove(tempFile.c_str());
+			
+			if (ret != 0) {
+				std::cerr << "[AutoPreprocess] Warning: failed to execute command." << std::endl;
+				return;
+			}
+			
+			// 4. 后处理：删除 main2.cpp 中残留的标记行
+			removeMarkedLines(dstFile);
+			
+			std::cout << "[AutoPreprocess] Done." << std::endl;
+		}
+	}
+};
+
+// 全局静态对象，确保在 main 之前执行构造函数
+static AutoRuntimePreprocessor autoPreprocessorInstance;
+
+#endif // AUTO_PREPROCESS_SKIP_CODE
+
+#endif // AUTO_RUNTIME_PREPROCESS_H

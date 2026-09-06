@@ -1,0 +1,10 @@
+HTTP/1.1 301 Moved Permanently
+Location: https://www.baidu.com/
+Date: Sat, 04 Apr 2026 03:59:33 GMT
+Content-Length: 57
+Content-Type: text/html; charset=utf-8
+Connection: close
+
+<a href="https://www.baidu.com/">Moved Permanently</a>.
+
+

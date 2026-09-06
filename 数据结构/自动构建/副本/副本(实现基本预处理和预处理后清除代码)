@@ -1,0 +1,70 @@
+// auto_runtime_preprocess.h
+#ifndef AUTO_RUNTIME_PREPROCESS_H
+#define AUTO_RUNTIME_PREPROCESS_H
+
+// 当定义 AUTO_PREPROCESS_SKIP_CODE 时，以下自动预处理代码将被排除，
+// 确保生成的 main2.cpp 不包含这些内容。
+#ifndef AUTO_PREPROCESS_SKIP_CODE
+
+#include <iostream>
+#include <cstdlib>
+#include <string>
+#include <ctime>
+#include <sys/stat.h>   // for stat
+#include <unistd.h>     // for access
+
+// 辅助函数：获取文件修改时间，失败返回 -1
+inline long getFileMtime(const std::string& filename) {
+	struct stat st;
+	if (stat(filename.c_str(), &st) == 0) {
+		return st.st_mtime;
+	}
+	return -1;
+}
+
+// 自动预处理类
+class AutoRuntimePreprocessor {
+public:
+	AutoRuntimePreprocessor() {
+		// 获取主源文件名（GCC 扩展）
+		const char* base = __BASE_FILE__;
+		if (!base) return;
+		
+		std::string srcFile(base);
+		// 生成目标文件名：将 .cpp 替换为 2.cpp
+		std::string dstFile = srcFile;
+		size_t pos = dstFile.rfind(".cpp");
+		if (pos != std::string::npos) {
+			dstFile.replace(pos, 4, "2.cpp");
+		} else {
+			dstFile += "2.cpp";
+		}
+		
+		// 检查源文件和目标文件的修改时间
+		long srcTime = getFileMtime(srcFile);
+		long dstTime = getFileMtime(dstFile);
+		
+		// 如果目标不存在或源文件更新，则执行预处理
+		if (dstTime < 0 || srcTime > dstTime) {
+			std::cout << "[AutoPreprocess] Generating " << dstFile
+			<< " from " << srcFile << " ..." << std::endl;
+			
+			// 构建命令：使用 -DAUTO_PREPROCESS_SKIP_CODE 使生成的 main2.cpp 不包含本自动预处理代码
+			std::string cmd = "g++ -E -P -fdirectives-only -DAUTO_PREPROCESS_SKIP_CODE \""
+			+ srcFile + "\" -o \"" + dstFile + "\"";
+			int ret = std::system(cmd.c_str());
+			if (ret != 0) {
+				std::cerr << "[AutoPreprocess] Warning: failed to execute: " << cmd << std::endl;
+			} else {
+				std::cout << "[AutoPreprocess] Done." << std::endl;
+			}
+		}
+	}
+};
+
+// 全局静态对象，确保在 main 之前执行构造函数
+static AutoRuntimePreprocessor autoPreprocessorInstance;
+
+#endif // AUTO_PREPROCESS_SKIP_CODE
+
+#endif // AUTO_RUNTIME_PREPROCESS_H
