@@ -1,4 +1,5 @@
 @echo off
+setlocal enabledelayedexpansion
 git add .
 git --no-pager diff --staged --stat
 git --no-pager diff --staged --shortstat

@@ -28,10 +28,15 @@ namespace alg {
 		}
 		big_int& operator=(big_int&&) = default;
 		big_int& operator=(const big_int&) = default;
+		big_int abs() const {
+			big_int r = *this;
+			r.neg = false;
+			return r;
+		}
 		bool operator<(const big_int& o) const {
 			if (neg != o.neg) return neg > o.neg;
 			if (d.size() != o.d.size()) return neg ^ (d.size() < o.d.size());
-			for (size_t i = d.size() - 1; i >= 0; i--) {
+			for (int i = d.size() - 1; i >= 0; i--) {
 				if (d[i] != o.d[i]) return neg ^ (d[i] < o.d[i]);
 			}
 			return false;
@@ -39,7 +44,7 @@ namespace alg {
 		bool operator>(const big_int& o) const {
 			if (neg != o.neg) return neg < o.neg;
 			if (d.size() != o.d.size()) return neg ^ (d.size() > o.d.size());
-			for (size_t i = d.size() - 1; i >= 0; i--) {
+			for (int i = d.size() - 1; i >= 0; i--) {
 				if (d[i] != o.d[i]) return neg ^ (d[i] > o.d[i]);
 			}
 			return false;
@@ -65,7 +70,7 @@ namespace alg {
 			return result;
 		}
 		big_int operator+(const big_int& o) const {
-			big_int result;
+			big_int result, t;
 			if (neg == o.neg) {
 				result = (*this);
 				for (size_t i = 0; i < max(result.d.size(), o.d.size()); i++) {
@@ -81,12 +86,39 @@ namespace alg {
 					}
 				}
 			} else {
+				result = o;
+				t = (*this);
+				if (result < t) swap(result, t);
+				if (t.abs() <= result.abs()) result.neg = 0;
+				else result.neg = 1, swap(result.d, t.d);
+				for (size_t i = 0; i < result.d.size(); i++) { // abs(result) >= abs(t)
+					if (i < t.d.size()) {
+						result.d[i] -= t.d[i];
+					}
+					if (result.d[i] < 0) {
+						result.d[i - 1]++;
+						result.d[i] += BASE;
+					}
+				}
+				while (!result.d.back()) {
+					result.d.pop_back();
+				}
 			}
 			return result;
+		}
+		big_int operator-(const big_int& o) const {
+			return *this + (-o);
 		}
 		big_int& operator+=(const big_int& o) {
 			return *this = (*this) + o;
 		}
+		big_int& operator-=(const big_int& o) {
+			return *this = (*this) - o;
+		}
 	};
 }
-
+namespace std {
+	inline alg::big_int abs(const alg::big_int& x) {
+		return x.abs();
+	}
+}
