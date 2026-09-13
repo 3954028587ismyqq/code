@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 git add .
 git diff --cached --quiet
 if %errorlevel%==0 (
