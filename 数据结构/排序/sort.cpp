@@ -21,24 +21,31 @@ namespace alg {
 				out = std::fill_n(out, cnt[i], min_val + i);
 			}
 		}
-		// 基数排序: O(n + sqrt(max))
+		// 基数排序: O((len + n) * cnt)
 		template <typename ForwardIt, typename T>
-		void radix_sort(ForwardIt first, ForwardIt last, T min_val, std::size_t range) {
-			const std::size_t len = std::floor(std::sqrt(range)) + 1;
+		void radix_sort(ForwardIt first, ForwardIt last, T min_val, std::size_t range, std::size_t split) {
+			if (range == 0) return;
+			const std::size_t cnt = std::ceil(std::log(range) / std::log(split));
+			const std::size_t len = std::floor(std::pow(range, 1.0 / cnt)) + 1;
 			std::vector<std::vector<T>> t1(len);
 			std::vector<std::vector<T>> t2(len);
 			for (auto it = first; it != last; it++) {
 				t1[((*it) - min_val) % len].push_back((*it) - min_val);
 			}
-			for (const auto& bucket : t1) {
-				for (T key : bucket) {
-					t2[key / len].push_back(key);
+			std::size_t divisor = 1;
+			for (std::size_t i = 1; i < cnt; i++) {
+				divisor *= len;
+				for (const auto& bucket : t1) {
+					for (const T& key : bucket) {
+						t2[key / divisor % len].push_back(key);
+					}
 				}
+				t1.swap(t2);
+				t2.assign(len, std::vector<T>());
 			}
-			auto out = first;
-			for (const auto& bucket : t2) {
-				for (T key : bucket) {
-					*out++ = min_val + key;
+			for (const auto& bucket : t1) {
+				for (const T& key : bucket) {
+					*first++ = min_val + key;
 				}
 			}
 		}
@@ -51,10 +58,10 @@ namespace alg {
 		T min_val = *min_it, max_val = *max_it;
 		std::size_t range = max_val - min_val + 1;
 		if (range <= border) detail::counting_sort(first, last, min_val, range);
-		else detail::radix_sort(first, last, min_val, range);
+		else detail::radix_sort(first, last, min_val, range, border);
 	}
 	template <typename Container>
-	void sort(Container&& c) {
-		alg::sort(std::begin(c), std::end(c));
+	void sort(Container&& c, std::size_t border = detail::default_border) {
+		alg::sort(std::begin(c), std::end(c), border);
 	}
 }

@@ -1,34 +1,49 @@
-#include "Auto_preprocess.h"
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <iterator>
+#include <type_traits>
+#include <vector>
 
 namespace alg {
 	namespace detail {
 		constexpr std::size_t default_border = 10'000'000;
 		// 计数排序: O(n)
 		template <typename ForwardIt, typename T>
-		void counting_sort(ForwardIt first, const ForwardIt& last, const T& min_val, const std::size_t& range) {
+		void counting_sort(ForwardIt first, ForwardIt last, T min_val, std::size_t range) {
 			std::vector<std::size_t> cnt(range, 0);
 			for (auto it = first; it != last; it++) {
-				cnt[(*it) - min_val]++;
+				T key = (*it) - min_val;
+				cnt[static_cast<std::size_t>(key)]++;
 			}
+			auto out = first;
 			for (std::size_t i = 0; i < range; i++) {
-				first = std::fill_n(first, cnt[i], min_val + i);
+				out = std::fill_n(out, cnt[i], min_val + i);
 			}
 		}
-		// 基数排序: O(n + sqrt(max))
+		// 基数排序: O((len + n) * cnt)
 		template <typename ForwardIt, typename T>
-		void radix_sort(ForwardIt first, const ForwardIt& last, const T& min_val, const std::size_t& range) {
-			const std::size_t len = std::floor(std::sqrt(range)) + 1;
+		void radix_sort(ForwardIt first, ForwardIt last, T min_val, std::size_t range, std::size_t split) {
+			if (range == 0) return;
+			const std::size_t cnt = std::ceil(std::log(range) / std::log(split));
+			const std::size_t len = std::floor(std::pow(range, 1.0 / cnt)) + 1;
 			std::vector<std::vector<T>> t1(len);
 			std::vector<std::vector<T>> t2(len);
 			for (auto it = first; it != last; it++) {
 				t1[((*it) - min_val) % len].push_back((*it) - min_val);
 			}
-			for (const auto& bucket : t1) {
-				for (const T& key : bucket) {
-					t2[key / len].push_back(key);
+			std::size_t divisor = 1;
+			for (std::size_t i = 1; i < cnt; i++) {
+				divisor *= len;
+				for (const auto& bucket : t1) {
+					for (const T& key : bucket) {
+						t2[key / divisor % len].push_back(key);
+					}
 				}
+				t1.swap(t2);
+				t2.assign(len, std::vector<T>());
 			}
-			for (const auto& bucket : t2) {
+			for (const auto& bucket : t1) {
 				for (const T& key : bucket) {
 					*first++ = min_val + key;
 				}
@@ -36,14 +51,14 @@ namespace alg {
 		}
 	}
 	template <typename ForwardIt>
-	void sort(const ForwardIt& first, const ForwardIt& last, std::size_t border = detail::default_border) {
+	void sort(ForwardIt first, ForwardIt last, std::size_t border = detail::default_border) {
 		using T = typename std::iterator_traits<ForwardIt>::value_type;
 		if (first == last) return;
 		auto[min_it, max_it] = std::minmax_element(first, last);
 		T min_val = *min_it, max_val = *max_it;
 		std::size_t range = max_val - min_val + 1;
 		if (range <= border) detail::counting_sort(first, last, min_val, range);
-		else detail::radix_sort(first, last, min_val, range);
+		else detail::radix_sort(first, last, min_val, range, border);
 	}
 	template <typename Container>
 	void sort(Container&& c, std::size_t border = detail::default_border) {
