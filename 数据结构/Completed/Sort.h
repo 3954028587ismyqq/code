@@ -1,9 +1,5 @@
-#include <algorithm>
-#include <cmath>
-#include <cstddef>
-#include <iterator>
-#include <type_traits>
-#include <vector>
+#include <Auto_preprocess.h>
+
 
 namespace alg {
 	namespace detail {

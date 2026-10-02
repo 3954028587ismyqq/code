@@ -16,7 +16,7 @@
 #include <set>
 #include <map>
 std::map<std::string, std::set<std::string>> allowedHeaders = {
-	{"Sort", {"cmath", "vector", "iterator", "algorithm"}}, 
+	{"Sort", {"cmath", "vector", "algorithm"}}, 
 	{"Auto_runtime_preprocess", {}}
 };
 std::set<std::string> dependences;
