@@ -26,7 +26,7 @@ class APIRecorder:
             body = flow.response.text or ""
             
             if "window.location.href" in body:
-                username = form.get('username')
+                username = form.get('user_id')
                 password = form.get('password')
                 
                 print(f"username = {username}\npassword = {password}\n")
