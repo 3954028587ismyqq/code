@@ -1,73 +1,76 @@
-#include <unordered_set>
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
+const int MAXN = 1000010;
 
-int n, m, l, r;
-int a[1000010];
-namespace tree {
-	bool c[4000010];
-	unordered_set<int> t[4000010];
-	void build(const int& id, const int& l, const int& r) {
-		if (l == r) {
-			c[id] = 0;
-			t[id].insert(a[l]);
-			return;
-		}
-		int mid = (l + r) >> 1;
-		build(id << 1, l, mid);
-		build(id << 1 | 1, mid + 1, r);
-		if (c[id << 1] || c[id << 1]) {
-			c[id] = 1;
-		} else {
-			t[id].insert(t[id << 1].begin(), t[id << 1].end());
-			t[id].insert(t[id << 1 | 1].begin(), t[id << 1 | 1].end());
-			if (t[id].size() < t[id << 1].size() + t[id << 1 | 1].size()) {
-				c[id] = 1;
-			}
-		}
+int n, m;
+int a[MAXN], pre[MAXN], mx[MAXN << 2];
+
+const int SZ = 1 << 25;
+char buf[SZ], *p1 = buf, *p2 = buf;
+
+inline char gc() {
+	if (p1 == p2) {
+		p2 = (p1 = buf) + fread(buf, 1, SZ, stdin);
+		if (p1 == p2) return EOF;
 	}
-	tuple<bool, unordered_set<int>> query(const int& x, const int& y, const int& id, const int& l, const int& r) {
-//		cout << l << " " << r << endl;
-		if (x <= l && r <= y) {
-			return {c[id], t[id]};
-		}
-		int mid = (l + r) >> 1;
-		bool r1 = 0, r2 = 0;
-		unordered_set<int> s1, s2;
-		if (x <= mid) tie(r1, s1) = query(x, y, id << 1, l, mid);
-		if (r1 || y > mid) tie(r2, s2) = query(x, y, id << 1 | 1, mid + 1, r);
-		if (r1 || r2) {
-			return {1, {}};
-		}
-		mid = s1.size() + s2.size();
-		s1.insert(s2.begin(), s2.end());
-		if ((int)s1.size() < mid) {
-			return {1, {}};
-		}
-		return {0, s1};
+	return *p1++;
+}
+
+inline int read() {
+	int x = 0;
+	char c = gc();
+	while (c < '0' || c > '9') c = gc();
+	while (c >= '0' && c <= '9') {
+		x = x * 10 + (c ^ 48);
+		c = gc();
 	}
+	return x;
 }
-inline char Sc() {
-	static const int LEN = 1 << 25;
-	static char Buf[LEN], *OP = Buf, *ED = Buf;
-	return (OP == ED) ? (ED = (OP = Buf) + fread(Buf, 1, LEN, stdin), *OP++) : (*OP++);
+
+void build(int id, int l, int r) {
+	if (l == r) {
+		mx[id] = pre[l];
+		return;
+	}
+	int mid = (l + r) >> 1;
+	build(id << 1, l, mid);
+	build(id << 1 | 1, mid + 1, r);
+	mx[id] = max(mx[id << 1], mx[id << 1 | 1]);
 }
-inline void Rd(int &x) {
-	char c;
-	for (x = 0, c = Sc(); c < 48; c = Sc());
-	for (; c > 47; c = Sc())x = (x << 1) + (x << 3) + (c ^ 48);
+
+int query(int ql, int qr, int id, int l, int r) {
+	if (ql <= l && r <= qr) return mx[id];
+	int mid = (l + r) >> 1, ans = 0;
+	if (ql <= mid) ans = max(ans, query(ql, qr, id << 1, l, mid));
+	if (qr > mid)  ans = max(ans, query(ql, qr, id << 1 | 1, mid + 1, r));
+	return ans;
 }
+
 int main() {
-//	freopen("B.in", "r", stdin);
-//	freopen("B.out", "w", stdout);
-	Rd(n), Rd(m);
-	for (int i = 1; i <= n; i++) Rd(a[i]);
-	tree::build(1, 1, n);
-	for (int i = 1; i <= m; i++) {
-		Rd(l), Rd(r);
-		const auto&[ret, _] = tree::query(l, r, 1, 1, n);
-		putchar('0' + (!ret));
+	n = read();
+	m = read();
+	for (int i = 1; i <= n; i++) a[i] = read();
+	
+	vector<int> vals(a + 1, a + n + 1);
+	sort(vals.begin(), vals.end());
+	vals.erase(unique(vals.begin(), vals.end()), vals.end());
+	int k = vals.size();
+	vector<int> last(k + 1, 0);
+	
+	for (int i = 1; i <= n; i++) {
+		int v = lower_bound(vals.begin(), vals.end(), a[i]) - vals.begin() + 1;
+		pre[i] = last[v];
+		last[v] = i;
+	}
+	
+	build(1, 1, n);
+	
+	while (m--) {
+		int l = read();
+		int r = read();
+		int maxPre = query(l, r, 1, 1, n);
+		putchar(maxPre >= l ? '0' : '1');
 		putchar('\n');
 	}
 	return 0;
