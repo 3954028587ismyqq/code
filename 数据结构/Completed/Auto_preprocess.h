@@ -17,6 +17,7 @@
 #include <map>
 std::map<std::string, std::set<std::string>> allowedHeaders = {
 	{"Sort", {"cmath", "vector", "algorithm"}}, 
+	{"Math", {"cmath", "numeric", "type_traits"}}, 
 	{"Auto_runtime_preprocess", {}}
 };
 std::set<std::string> dependences;
