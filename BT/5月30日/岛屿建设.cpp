@@ -2,48 +2,49 @@
 using namespace std;
 
 
-int n, m, cnt = 0, ret = 0;
-string maze[1010];
-bool f(int a, int b) {
-	return maze[a][b] == '.';
+int n, m, cnt = 0, maxn = 0;
+char maze[1005][1005];
+int dp[1005][1005];
+int f(int i, int j) {
+	return maze[i][j] == '#';
 }
-bool cheak(int a, int b) {
-	return f(a, b) && f(a - 1, b) && f(a, b - 1) && f(a + 1, b) && f(a, b + 1);
-}
-bool cheak2(int a, int b) {
-	return cheak(a, b) + cheak(a - 1, b) + cheak(a, b - 1)
-			+ cheak(a + 1, b) + cheak(a, b + 1);
+void g(int i, int j) {
+	if (f(i, j)) {
+		dp[i][j]++;
+	}
 }
 int main() {
 	cin >> n >> m;
-	string t = "";
-	for (int i = 0; i <= m + 5; i++) {
-		t += ".";
-	}
-	for (int i = 0; i <= n + 5; i++) {
-		maze[i] = t;
-	}
-	for(int i = 1; i <= n; i++) {
-		string t;
-		cin >> t;
-		for (int j = 1; j <= n; j++) {
-			maze[i][j] = t[j];
+	for (int i = 0; i <= n + 3; i++) {
+		for (int j = 0; j <= m + 3; j++) {
+			maze[i][j] = '.';
 		}
 	}
-	for(int i = 1; i <= n; i++) {
-		for (int j = 1; j <= n; j++) {
-			if (cheak(i, j)) {
-				cnt++; 
+	for (int i = 1; i <= n; i++) {
+		for (int j = 1; j <= m; j++) {
+			cin >> maze[i][j];
+		}
+	}
+	for (int i = 1; i <= n; i++) {
+		for (int j = 1; j <= m; j++) {
+			int sum = f(i, j) + f(i - 1, j) + f(i + 1, j) + f(i, j - 1) + f(i, j + 1);
+			if (sum == 0) {
+				cnt++;
+			} else if (sum == 1) {
+				g(i, j);
+				g(i - 1, j);
+				g(i + 1, j);
+				g(i, j - 1);
+				g(i, j + 1);
 			}
 		}
 	}
-	for(int i = 1; i <= n; i++) {
-		for (int j = 1; j <= n; j++) {
-			if (maze[i][j] == '#') {
-				ret = max(ret, cnt + cheak2(i, j));
-			}
+	for (int i = 1; i <= n; i++) {
+		for (int j = 1; j <= m; j++) {
+			maxn = max(maxn, dp[i][j]);
 		}
 	}
-	cout << ret << endl;
+//	printf("%d + %d = %d\n", cnt, maxn, cnt + maxn);
+	cout << cnt + maxn << endl;
 	return 0;
 }

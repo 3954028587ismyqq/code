@@ -1,57 +1,58 @@
 #include <iostream>
+#include <cstring>
 using namespace std;
 
 
-int t, n;
-int cnt, x, mid;
-string s;
+int t, n, ans;
+int l, r, maxl, maxr;
+char a[1000010];
 int main() {
 	cin >> t;
 	while (t--) {
-		cin >> n >> s;
-		cnt = 0;
-		for (int i = 0; i < n; i++) {
-			if (s[i] == '@') {
-				cnt++;
-			}
+		cin >> n;
+		for (int i = 1; i <= n; i++) {
+			cin >> a[i];
 		}
-//		printf("cnt @ end\t@cnt:%d\n", cnt);
-		if (cnt <= 1) {
-			cout << 0 << endl;
-			continue;
-		}
-		x = (cnt + 1) / 2;
-		cnt = 0;
-		for (int i = 0; i < n; i++) {
-			if (s[i] == '@') {
-				cnt++;
-				if (cnt == x) {
-					mid = i;
-					break;
-				}
-			}
-		}
-//		printf("find mid end\tmid:%d\n", mid);
-		cnt = 0;
-		x = 0;
-		for (int i = mid - 1; i >= 0; i--) {
-			if (s[i] == '_') {
-				x++;
+		l = r = 1;
+		maxl = maxr = 1;
+		//printf("l:%d\tr:%d\t\tmaxl:%d\tmaxr:%d\n", l, r, maxl, maxr);
+		for (int i = 1; i <= n; i++) {
+			if (a[i] == '_') {
+				l = i + 1;
+				//printf("update l\n");
 			} else {
-				cnt += x;
+				r = i;
+				//printf("update r\n");
+			}
+			if (maxr - maxl <= r - l) { //!!! ERCO:无法处理相同的方案中寻找最优解
+				maxl = l;
+				maxr = r;
+				//printf("update maxl/maxr\n");
+			}
+			//printf("l:%d\tr:%d\t\tmaxl:%d\tmaxr:%d\n", l, r, maxl, maxr);
+		}
+		l = maxl;
+		r = maxr;
+//		for (int i = 1; i <= n; i++) {
+//			cout << (i == l || i == r ? '^' : a[i]);
+//		}
+//		cout << endl << endl;
+		ans = 0;
+		for (int i = 1; i <= n; i++) {
+			if (i < l) {
+				ans += l - i;
+				l--;
+			}
+			if (r < i) {
+				ans += i - r;
+				r++;
 			}
 		}
-//		printf("cnt left end\n");
-		x = 0;
-		for (int i = mid + 1; i < n; i++) {
-			if (s[i] == '_') {
-				x++;
-			} else {
-				cnt += x;
-			}
-		}
-//		printf("cnt right end\n");
-		cout << cnt << endl;
+		cout << ans << endl;
 	}
 	return 0;
 }
+/*
+1 3
+_@_
+*/

@@ -1,48 +1,49 @@
+#include <unordered_map>
+#include <algorithm>
 #include <iostream>
 #include <queue>
-using namespace std;
+using std::cin;
+using std::cout;
+using std::endl;
+using std::find;
+using std::queue;
+using std::string;
+using std::unordered_map;
 
 
 int n;
-string a, b;
-struct node {
-	node* left;
-	node* right;
-	char val;
-};
-node* dfs(int x, int y, int p, int q) {
-	if (x > y || p > q) return nullptr;
-	int i = b.find(a[x]);
-	node* ret = new node();
-	ret->left = dfs(x + 1, x + i - p, p, i - 1);
-	ret->right = dfs(x + i - p + 1, y, i + 1, q);
-	ret->val = a[x];
-	return ret;
+long long cnt = 0;
+int a[40], b[40];
+unordered_map<int, int> left;
+unordered_map<int, int> right;
+int dfs(int x, int y, int p, int q) {
+	++cnt;
+	if (x > y || p > q) return ' ';
+	int i = 0;
+	while (b[i] != a[x]) i++;
+	left[a[x]] = dfs(x + 1, x + i - p, p, i - 1);
+	right[a[x]]  = dfs(x + i - p + 1, y, i + 1, q);
+	return a[x];
 }
-queue<node*> q;
+queue<int> q;
 int main() {
 	cin >> n;
-	a = b = "";
-	for (int i = 1; i <= n; i++) {
-		char ch;
-		cin >> ch;
-		b += ch;
+	for (int i = 0; i < n; i++) {
+		cin >> b[i];
 	}
-	for (int i = 1; i <= n; i++) {
-		char ch;
-		cin >> ch;
-		a += ch;
+	for (int i = 0; i < n; i++) {
+		cin >> a[i];
 	}
-	node* root = dfs(0, a.size() - 1, 0, b.size() - 1);
+	int root = dfs(0, n - 1, 0, n - 1);
 	q.push(root);
 	while (q.size()) {
-		node* now = q.front();
+//		cout <<
+		root = q.front();
 		q.pop();
-		cout << now->val << " ";
-		// é¢ å€’å·¦å³å­æ ‘é¡ºåº
-		if (now->right != nullptr) q.push(now->right);
-		if (now->left != nullptr) q.push(now->left);
-		delete now;
+		cout << root << " ";
+		// µßµ¹×óÓÒ×ÓÊ÷Ë³Ðò
+		if (right[root] != ' ') q.push(right[root]);
+		if (left[root] != ' ') q.push(left[root]);
 	}
 	return 0;
 }

@@ -1,30 +1,40 @@
-#include <iostream>
 #include <unordered_map>
+#include <unordered_set>
+#include <iostream>
+#include <queue>
 using namespace std;
 
 
-int n, m;
-int w[300];
-unordered_map<int, bool> dp[2];
-int main() {
-	cin >> n;
+int n, sum;
+int a[110];
+queue<int> q;
+unordered_set<int> ans;
+unordered_set<int> vis;
+unordered_map<int, unordered_map<int, int>> dp;
+void dfs() {
 	for (int i = 1; i <= n; i++) {
-		cin >> w[i];
-		w[i + n] = -w[i];
-	}
-	n *= 2;
-	dp[0][0] = true;
-	for (int i = 1; i <= n; i++) {
-		if (w[i] > 0) m += w[i];
-		for (int j = 0; j <= m; j++) {
-			dp[i % 2][j] |= dp[(i - 1) % 2][j];
-			if (j - w[i] >= 0) dp[i % 2][j] |= dp[(i - 1) % 2][j - w[i]];
+		if (vis.find(a[i]) == vis.end()) {
+			vis.insert(a[i]);
+			sum += a[i];
+			if (sum > 0 && ans.find(sum) == ans.end()) {
+				ans.insert(sum);
+				dfs();
+			}
+			sum -= (a[i] << 1);
+			if (sum > 0 && ans.find(sum) == ans.end()) {
+				ans.insert(sum);
+				dfs();
+			}
+			sum += a[i];
+			vis.erase(vis.find(a[i]));
 		}
 	}
-	int ans = 0;
-	for (int i = 1; i <= m; i++) {
-		ans += dp[n % 2][i];
-	}
-	cout << ans << endl;
+}
+int main() {
+	cin >> n;
+	for (int i = 1; i <= n; i++) cin >> a[i];
+	sum = 0;
+	dfs();
+	cout << ans.size() << endl;
 	return 0;
 }
